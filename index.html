@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edwin - UAT Testing</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background-color: #F0F4F8;
+    }
+    .container {
+      text-align: center;
+      padding: 40px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+      color: #1E90FF;
+      font-size: 2rem;
+    }
+    p {
+      color: #666;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>edwin</h1>
+    <p>Welcome! Chat with Winnie for support.</p>
+    <p>Click the chat icon to get started.</p>
+  </div>
+
+  <!-- PASTE YOUR EMBEDDED SERVICE SNIPPET BELOW THIS LINE -->
+<script type='text/javascript'>
+	function initEmbeddedMessaging() {
+		try {
+			embeddedservice_bootstrap.settings.language = 'en_US'; // For example, enter 'en' or 'en-US'
+
+			embeddedservice_bootstrap.init(
+				'00DAu00000Fnd62',
+				'Edwin_Messaging_Settings',
+				'https://nelsoned--uat2.sandbox.my.site.com/ESWEdwinMessagingSettin1777317250275',
+				{
+					scrt2URL: 'https://nelsoned--uat2.sandbox.my.salesforce-scrt.com'
+				}
+			);
+                        window.addEventListener("onEmbeddedMessagingReady", () => {
+                         if (!sessionStorage.getItem('chatOpened')) {
+                         setTimeout(() => {
+                         embeddedservice_bootstrap.utilAPI.launchChat();
+                          sessionStorage.setItem('chatOpened', 'true');
+                          }, 5000); // 5 seconds
+                      }
+                   });
+		} catch (err) {
+			console.error('Error loading Embedded Messaging: ', err);
+		}
+	};
+</script>
+<script type='text/javascript' src='https://nelsoned--uat2.sandbox.my.site.com/ESWEdwinMessagingSettin1777317250275/assets/js/bootstrap.min.js' onload='initEmbeddedMessaging()'></script>
+
+  <!-- END OF SNIPPET -->
+
+</body>
+</html>
